@@ -1,31 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-type PokemonListItem = {
-  name: string;
-  url: string;
-};
-type PokemonListResponse = {
-  count: number;
-  results: PokemonListItem[];
-  next: string | null;
-};
-type PokemonTypeResponse = {
-  pokemon: {
-    pokemon: PokemonListItem;
-  }[];
-};
-type Pokemon = {
-  id: number;
-  name: string;
-  sprites: {
-    front_default: string | null;
-  };
-  types: {
-    type: {
-      name: string;
-    };
-  }[];
-};
+import type { PokemonListItem,PokemonListResponse,PokemonTypeResponse,Pokemon } from "./types/pokemon";
+import PokemonCard from "./components/PokemonCard";
+
+
 function PokemonListPage() {
   const [pokemons, setPokemons] = useState<Pokemon[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -185,15 +162,7 @@ function PokemonListPage() {
       <ul className="pokemon-list">
         {pokemons.map((pokemon) => (
           <li key={pokemon.id}>
-            <Link to={`/pokemon/${pokemon.id}`} className="pokemon-card">
-              {pokemon.sprites.front_default && (
-                <img src={pokemon.sprites.front_default} alt={pokemon.name} />
-              )}
-              <p>
-                #{pokemon.id} {pokemon.name}
-              </p>
-              <p>{pokemon.types.map((item) => item.type.name).join(", ")}</p>
-            </Link>
+            <PokemonCard pokemon={pokemon}/>
           </li>
         ))}
       </ul>

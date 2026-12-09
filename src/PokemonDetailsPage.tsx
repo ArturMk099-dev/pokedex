@@ -1,30 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
-type PokemonDetails = {
-  id: number;
-  name: string;
-  height: number;
-  weight: number;
-  types: {
-    type: {
-      name: string;
-    };
-  }[];
-  abilities: {
-    ability: {
-      name: string;
-    };
-  }[];
-  stats: {
-    base_stat: number;
-    stat: {
-      name: string;
-    };
-  }[];
-  sprites: {
-    front_default: string | null;
-  };
-};
+import type { PokemonDetails } from "./types/pokemon";
+import PokemonStats from "./components/PokemonStats";
 function PokemondetailsPage() {
   const { id } = useParams();
   const [pokemon, setPokemon] = useState<PokemonDetails | null>(null);
@@ -121,20 +98,8 @@ function PokemondetailsPage() {
           </dl>
 
           <h2>Ցուցանիշներ</h2>
-
-          <ul className="pokemon-stats">
-            {pokemon.stats.map((item) => (
-              <li key={item.stat.name}>
-                <label>
-                  <span className="stat-caption">
-                    <span>{item.stat.name}</span>
-                    <strong>{item.base_stat}</strong>
-                  </span>
-                  <meter min={0} max={255} value={item.base_stat} />
-                </label>
-              </li>
-            ))}
-          </ul>
+          <PokemonStats stats={pokemon.stats}/>  
+          
         </section>
       )}
     </main>
