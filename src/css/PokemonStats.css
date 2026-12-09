@@ -1,0 +1,119 @@
+/* Stats: the same scale, with a distinct colour for each value. */
+.stats-panel {
+  --stats-muted: #b8c5b6;
+  --stats-line: #435046;
+  padding: 28px;
+  border-radius: 18px;
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.stats-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.stats-heading .eyebrow {
+  margin-bottom: 6px;
+  color: var(--stats-muted);
+  font-size: 10px;
+}
+
+.stats-heading h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.stats-total {
+  padding-left: 20px;
+  border-left: 1px solid var(--stats-line);
+  text-align: right;
+}
+
+.stats-total span {
+  display: block;
+  color: var(--stats-muted);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.stats-total strong {
+  display: block;
+  color: #f2c49c;
+  font-family: var(--font-mono);
+  font-size: 30px;
+}
+
+.pokemon-stats {
+  --stat-color: #a4c88b;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pokemon-stats li {
+  padding-block: 14px;
+  border-top: 1px solid var(--stats-line);
+}
+
+[data-stat="attack"] { --stat-color: #ef987e; }
+[data-stat="defense"] { --stat-color: #e5c97a; }
+[data-stat="special-attack"] { --stat-color: #b3a3df; }
+[data-stat="special-defense"] { --stat-color: #8ac6c2; }
+[data-stat="speed"] { --stat-color: #e9b17f; }
+
+.stat-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+  font-size: 13px;
+}
+
+.stat-caption strong {
+  color: var(--stat-color);
+  font-family: var(--font-mono);
+  font-size: 18px;
+}
+
+.stat-track {
+  position: relative;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #455347;
+}
+
+.stat-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--stat-color);
+}
+
+.stat-track::after {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 2px), var(--ink) calc(10% - 2px), var(--ink) 10%);
+  content: "";
+}
+
+.stats-note {
+  margin: 15px 0 0;
+  color: var(--stats-muted);
+  font-size: 11px;
+}
+
+@media (max-width: 960px) {
+  .stats-panel {
+    padding: 22px;
+  }
+}

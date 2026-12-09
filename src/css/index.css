@@ -1,0 +1,252 @@
+/* Shared palette and typography */
+:root {
+  color-scheme: light;
+  --canvas: #f4f1e8;
+  --paper: #fffdf7;
+  --ink: #26352d;
+  --muted: #6a7167;
+  --line: #dcded1;
+  --accent: #c74735;
+  --accent-hover: #a63427;
+  --field-border: #c9cebf;
+  --field-surface: #eae9df;
+  --radius-control: 8px;
+  --font-body: "Segoe UI", Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-mono: "Courier New", monospace;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--canvas);
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0 32px;
+  border-top: 5px solid var(--accent);
+  line-height: 1.5;
+}
+
+button, input {
+  font: inherit;
+}
+
+:where(a, button, input):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+main, .site-header, .site-footer {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+.eyebrow {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Site identity */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 86px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  text-decoration: none;
+}
+
+.brand img {
+  display: block;
+}
+
+.brand-dot {
+  color: var(--accent);
+}
+
+.site-caption, .site-footer {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.site-caption {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 56px;
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+/* Type accents are shared by artwork and badges. */
+.pokemon-card, .details-card, .type-badge, [data-type] {
+  --type-bg: #e8e9e1;
+  --type-ink: #4e5a50;
+}
+
+[data-type="grass"], [data-type="bug"] {
+  --type-bg: #e2eccb;
+  --type-ink: #425d2d;
+}
+
+[data-type="fire"], [data-type="fighting"] {
+  --type-bg: #f7dfcd;
+  --type-ink: #9c4425;
+}
+
+[data-type="water"], [data-type="ice"] {
+  --type-bg: #dcebea;
+  --type-ink: #2a646b;
+}
+
+[data-type="poison"], [data-type="psychic"], [data-type="fairy"] {
+  --type-bg: #efdfec;
+  --type-ink: #824569;
+}
+
+[data-type="electric"], [data-type="ground"], [data-type="rock"] {
+  --type-bg: #f1e7c0;
+  --type-ink: #78601c;
+}
+
+[data-type="dragon"], [data-type="ghost"], [data-type="dark"] {
+  --type-bg: #e3dff0;
+  --type-ink: #61517e;
+}
+
+[data-type="flying"], [data-type="steel"] {
+  --type-bg: #e1e7ec;
+  --type-ink: #4a6073;
+}
+
+.type-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.type-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 5px;
+  color: var(--type-ink);
+  background: var(--type-bg);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.missing-image {
+  position: relative;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Shared buttons and feedback */
+button {
+  min-height: 44px;
+  padding: 11px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  color: var(--paper);
+  background: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.status-message, .status-box {
+  margin-block: 20px;
+  color: var(--muted);
+}
+
+.status-box {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.status-box p {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding-inline: 16px;
+  }
+
+  .site-header {
+    min-height: 72px;
+  }
+
+  .site-caption {
+    max-width: 110px;
+    font-size: 9px;
+    text-align: right;
+  }
+
+  .type-badge {
+    padding: 4px 6px;
+    font-size: 9px;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 36px;
+  }
+}

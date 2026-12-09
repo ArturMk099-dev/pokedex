@@ -1,0 +1,128 @@
+.dropdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dropdown-control {
+  position: relative;
+}
+
+.dropdown-label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dropdown-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 16px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.dropdown-trigger:hover:not(:disabled),
+.dropdown-trigger[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.dropdown-trigger[aria-expanded="true"] {
+  box-shadow: 0 0 0 3px rgb(199 71 53 / 10%);
+}
+
+.dropdown-value {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  text-transform: capitalize;
+}
+
+.dropdown-dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--type-ink, var(--accent));
+}
+
+.dropdown-chevron {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 160ms ease;
+}
+
+.dropdown-trigger[aria-expanded="true"] .dropdown-chevron {
+  color: var(--accent);
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--field-border);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 16px 40px rgb(38 53 45 / 16%), 0 3px 8px rgb(38 53 45 / 5%);
+  list-style: none;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #bbc1ad var(--paper);
+}
+
+.dropdown-menu[data-above="true"] {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+.dropdown-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.dropdown-option[data-active="true"] {
+  background: var(--type-bg, var(--canvas));
+}
+
+.dropdown-option[aria-selected="true"] {
+  font-weight: 700;
+}
+
+.dropdown-check {
+  margin-left: auto;
+  color: var(--type-ink, var(--accent));
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-chevron {
+    transition: none;
+  }
+}
