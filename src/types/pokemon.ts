@@ -27,6 +27,7 @@ export type Pokemon = {
 export type PokemonDetails = {
   id: number;
   name: string;
+  species: PokemonListItem;
   height: number;
   weight: number;
   types: {
@@ -48,4 +49,19 @@ export type PokemonDetails = {
   sprites: {
     front_default: string | null;
   };
+};
+export type PokemonSort =
+  | "LOWEST_TO_HIGHEST_SORT"
+  | "HIGHEST_TO_LOWEST_SORT"
+  | "A_Z_SORT"
+  | "Z_A_SORT";
+export type PokemonSpeciesResponse = {
+  evolution_chain: { url: string };
+};
+export type EvolutionNode = {
+  species: PokemonListItem;
+  evolves_to: EvolutionNode[];
+};
+export type EvolutionChainResponse = {
+  chain: EvolutionNode;
 };

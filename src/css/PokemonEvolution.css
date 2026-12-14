@@ -1,0 +1,183 @@
+.evolution-panel {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.evolution-panel > h2 {
+  margin-bottom: 24px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.evolution-tree,
+.evolution-children {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.evolution-node {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.evolution-children {
+  position: relative;
+  display: flex;
+  --branch-weight: 1;
+  flex: var(--branch-weight) 1 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+
+.evolution-children > .evolution-node {
+  --node-basis: 160px;
+  flex: 1 1 var(--node-basis);
+}
+
+.evolution-children > .evolution-node:has(> .evolution-children) {
+  --node-basis: 360px;
+}
+
+.evolution-node:has(> .evolution-children .evolution-children)
+  > .evolution-children {
+  --branch-weight: 2;
+}
+
+.evolution-node:has(> .evolution-children > .evolution-node:nth-child(2))
+  > .evolution-children {
+  --branch-weight: 3;
+}
+
+.evolution-children::before {
+  position: absolute;
+  top: 50%;
+  left: -24px;
+  width: 24px;
+  height: 1px;
+  background: var(--line);
+  content: "";
+}
+
+.evolution-pokemon {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 140px;
+  min-height: 240px;
+  padding: 24px 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--paper);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.evolution-pokemon:hover,
+.evolution-pokemon:focus-visible,
+.evolution-pokemon:has(> small) {
+  border-color: var(--accent);
+  background: var(--canvas);
+}
+
+.evolution-image {
+  display: block;
+  width: 160px;
+  height: 160px;
+  max-width: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.evolution-pokemon > span {
+  max-width: 100%;
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-transform: capitalize;
+}
+
+.evolution-pokemon > small {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 7px;
+  border-radius: 20px;
+  color: var(--paper);
+  background: var(--accent);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  .evolution-node {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .evolution-children {
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    padding-left: 16px;
+  }
+
+  .evolution-children > .evolution-node {
+    flex: none;
+  }
+
+  .evolution-children::before {
+    top: -16px;
+    left: -1px;
+    width: 1px;
+    height: 16px;
+  }
+
+  .evolution-pokemon {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    min-height: 128px;
+    padding: 16px 12px;
+    text-align: left;
+  }
+
+  .evolution-image {
+    width: 96px;
+    height: 96px;
+  }
+
+  .evolution-pokemon > span {
+    font-size: 14px;
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evolution-pokemon {
+    transition: none;
+  }
+}

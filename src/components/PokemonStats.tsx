@@ -32,7 +32,8 @@ function PokemonStats(props: PokemonStatsProps) {
       </div>
       <ul className="pokemon-stats">
         {stats.map((item) => {
-          const label = statLabels[item.stat.name] ?? item.stat.name.replaceAll("-", " ");
+          const label =
+            statLabels[item.stat.name] ?? item.stat.name.replaceAll("-", " ");
           const value = Math.min(255, Math.max(0, item.base_stat));
           return (
             <li key={item.stat.name} data-stat={item.stat.name}>
@@ -48,7 +49,10 @@ function PokemonStats(props: PokemonStatsProps) {
                 aria-valuemax={255}
                 aria-valuenow={value}
               >
-                <span className="stat-fill" style={{ width: `${(value / 255) * 100}%` }} />
+                <span
+                  className="stat-fill"
+                  style={{ width: `${(value / 255) * 100}%` }}
+                />
               </div>
             </li>
           );

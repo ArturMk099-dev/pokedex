@@ -80,6 +80,7 @@
   padding: 6px;
   border: 1px solid var(--field-border);
   border-radius: 12px;
+  max-height: 320px;
   background: var(--paper);
   box-shadow: 0 16px 40px rgb(38 53 45 / 16%), 0 3px 8px rgb(38 53 45 / 5%);
   list-style: none;

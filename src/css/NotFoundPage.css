@@ -1,0 +1,31 @@
+.not-found-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.not-found-page h1 {
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.15;
+}
+
+.not-found-page p {
+  margin-bottom: 24px;
+  color: var(--muted);
+}
+
+.not-found-page a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.not-found-page a:hover {
+  color: var(--accent-hover);
+}

@@ -31,7 +31,8 @@ body {
   line-height: 1.5;
 }
 
-button, input {
+button,
+input {
   font: inherit;
 }
 
@@ -40,13 +41,18 @@ button, input {
   outline-offset: 4px;
 }
 
-main, .site-header, .site-footer {
+main,
+.site-header,
+.site-footer {
   width: 100%;
   max-width: 1160px;
   margin-inline: auto;
 }
 
-h1, h2, h3, p {
+h1,
+h2,
+h3,
+p {
   margin-top: 0;
 }
 
@@ -88,7 +94,8 @@ h1, h2, h3, p {
   color: var(--accent);
 }
 
-.site-caption, .site-footer {
+.site-caption,
+.site-footer {
   color: var(--muted);
   font-size: 12px;
 }
@@ -113,42 +120,55 @@ h1, h2, h3, p {
 }
 
 /* Type accents are shared by artwork and badges. */
-.pokemon-card, .details-card, .type-badge, [data-type] {
+.pokemon-card,
+.details-card,
+.type-badge,
+[data-type] {
   --type-bg: #e8e9e1;
   --type-ink: #4e5a50;
 }
 
-[data-type="grass"], [data-type="bug"] {
+[data-type="grass"],
+[data-type="bug"] {
   --type-bg: #e2eccb;
   --type-ink: #425d2d;
 }
 
-[data-type="fire"], [data-type="fighting"] {
+[data-type="fire"],
+[data-type="fighting"] {
   --type-bg: #f7dfcd;
   --type-ink: #9c4425;
 }
 
-[data-type="water"], [data-type="ice"] {
+[data-type="water"],
+[data-type="ice"] {
   --type-bg: #dcebea;
   --type-ink: #2a646b;
 }
 
-[data-type="poison"], [data-type="psychic"], [data-type="fairy"] {
+[data-type="poison"],
+[data-type="psychic"],
+[data-type="fairy"] {
   --type-bg: #efdfec;
   --type-ink: #824569;
 }
 
-[data-type="electric"], [data-type="ground"], [data-type="rock"] {
+[data-type="electric"],
+[data-type="ground"],
+[data-type="rock"] {
   --type-bg: #f1e7c0;
   --type-ink: #78601c;
 }
 
-[data-type="dragon"], [data-type="ghost"], [data-type="dark"] {
+[data-type="dragon"],
+[data-type="ghost"],
+[data-type="dark"] {
   --type-bg: #e3dff0;
   --type-ink: #61517e;
 }
 
-[data-type="flying"], [data-type="steel"] {
+[data-type="flying"],
+[data-type="steel"] {
   --type-bg: #e1e7ec;
   --type-ink: #4a6073;
 }
@@ -202,7 +222,8 @@ button:disabled {
   cursor: not-allowed;
 }
 
-.status-message, .status-box {
+.status-message,
+.status-box {
   margin-block: 20px;
   color: var(--muted);
 }

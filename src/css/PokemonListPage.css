@@ -54,7 +54,7 @@
 
 .filters {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: 20px;
   padding: 22px;
   border: 1px solid var(--line);

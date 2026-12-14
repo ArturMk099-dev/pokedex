@@ -63,11 +63,21 @@
   border-top: 1px solid var(--stats-line);
 }
 
-[data-stat="attack"] { --stat-color: #ef987e; }
-[data-stat="defense"] { --stat-color: #e5c97a; }
-[data-stat="special-attack"] { --stat-color: #b3a3df; }
-[data-stat="special-defense"] { --stat-color: #8ac6c2; }
-[data-stat="speed"] { --stat-color: #e9b17f; }
+[data-stat="attack"] {
+  --stat-color: #ef987e;
+}
+[data-stat="defense"] {
+  --stat-color: #e5c97a;
+}
+[data-stat="special-attack"] {
+  --stat-color: #b3a3df;
+}
+[data-stat="special-defense"] {
+  --stat-color: #8ac6c2;
+}
+[data-stat="speed"] {
+  --stat-color: #e9b17f;
+}
 
 .stat-caption {
   display: flex;
@@ -102,7 +112,13 @@
 .stat-track::after {
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 2px), var(--ink) calc(10% - 2px), var(--ink) 10%);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(10% - 2px),
+    var(--ink) calc(10% - 2px),
+    var(--ink) 10%
+  );
   content: "";
 }
 
