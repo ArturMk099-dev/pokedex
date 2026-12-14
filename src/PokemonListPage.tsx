@@ -1,38 +1,36 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-type PokemonListItem = {
-  name: string;
-  url: string;
-};
-type PokemonListResponse = {
-  count: number;
-  results: PokemonListItem[];
-  next: string | null;
-};
-type PokemonTypeResponse = {
-  pokemon: {
-    pokemon: PokemonListItem;
-  }[];
-};
-type Pokemon = {
-  id: number;
-  name: string;
-  sprites: {
-    front_default: string | null;
-  };
-  types: {
-    type: {
-      name: string;
-    };
-  }[];
-};
+import { useSearchParams } from "react-router-dom";
+import { getPokemonId } from "./utils/getPokemonId";
+import type {
+  PokemonSort,
+  PokemonListItem,
+  PokemonListResponse,
+  PokemonTypeResponse,
+  Pokemon,
+} from "./types/pokemon";
+import PokemonCard from "./components/PokemonCard";
+import Dropdown from "./components/Dropdown";
+import "./css/PokemonListPage.css";
+const PAGE_SIZE = 20;
 function PokemonListPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const PageFromUrl = Number(searchParams.get("page") ?? "1");
+  const currentPage =
+    Number.isSafeInteger(PageFromUrl) && PageFromUrl > 0 ? PageFromUrl : 1;
   const [pokemons, setPokemons] = useState<Pokemon[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
-  const [offset, setOffset] = useState(0);
-  const [search, setSearch] = useState("");
-  const [selectedType, setSelectedType] = useState("");
+  const offset = (currentPage - 1) * PAGE_SIZE;
+  const search = searchParams.get("search") ?? "";
+  const selectedType = searchParams.get("type") ?? "";
+  const sortFromUrl = searchParams.get("sort") ?? "";
+  const sortOrder: PokemonSort =
+    sortFromUrl === "HIGHEST_TO_LOWEST_SORT" ||
+    sortFromUrl === "A_Z_SORT" ||
+    sortFromUrl === "LOWEST_TO_HIGHEST_SORT" ||
+    sortFromUrl === "Z_A_SORT"
+      ? sortFromUrl
+      : "LOWEST_TO_HIGHEST_SORT";
   const [pokemonTypes, setPokemonTypes] = useState<string[]>([]);
   const [typePokemonItems, setTypePokemonItems] = useState<PokemonListItem[]>(
     [],
@@ -40,18 +38,40 @@ function PokemonListPage() {
   const [loadedType, setLoadedType] = useState("");
   const [allPokemonItems, setAllPokemonItems] = useState<PokemonListItem[]>([]);
   const latestRequestedId = useRef(0);
+  function goToPage(page: number, replace = false) {
+    const nextParams = new URLSearchParams(searchParams);
+    if (page === 1) {
+      nextParams.delete("page");
+    } else {
+      nextParams.set("page", String(page));
+    }
+    setSearchParams(nextParams, { replace });
+  }
+  function updateFilter(key: "search" | "type" | "sort", value: string) {
+    if(key === "search" && value === search || key === "type" && value === selectedType || key === "sort" && value === sortOrder )return;
+    const nextParams = new URLSearchParams(searchParams);
+
+    if (value === "") {
+      nextParams.delete(key);
+    } else {
+      nextParams.set(key, value);
+    }
+    nextParams.delete("page");
+    setSearchParams(nextParams, { replace: key === "search" });
+  }
   async function loadPokemons() {
     setIsLoading(true);
     latestRequestedId.current += 1;
     const requestId = latestRequestedId.current;
     setErrorMessage("");
+    setPokemons([]);
     try {
       if (allPokemonItems.length === 0) {
         const typesResponse = await fetch(
           "https://pokeapi.co/api/v2/type?limit=100",
         );
         if (!typesResponse.ok) {
-          throw new Error("Չհաջողվեց բեռնել տեսակները");
+          throw new Error("Unable to load Pokémon types.");
         }
         const typesData: PokemonListResponse = await typesResponse.json();
 
@@ -59,14 +79,14 @@ function PokemonListPage() {
           "https://pokeapi.co/api/v2/pokemon?limit=1&offset=0",
         );
         if (!response.ok) {
-          throw new Error("Չհաջողվեց բեռնել տվյալները");
+          throw new Error("Unable to load Pokémon data.");
         }
         const data: PokemonListResponse = await response.json();
         const fullListResponse = await fetch(
           `https://pokeapi.co/api/v2/pokemon?limit=${data.count}&offset=0`,
         );
         if (!fullListResponse.ok) {
-          throw new Error("Չհաջողվեց բեռնել ամբողջ ցանկը");
+          throw new Error("Unable to load the full Pokémon list.");
         }
         const fullListData: PokemonListResponse = await fullListResponse.json();
         if (requestId !== latestRequestedId.current) {
@@ -76,12 +96,19 @@ function PokemonListPage() {
         setAllPokemonItems(fullListData.results);
         return;
       }
+      if (selectedType !== "" && !pokemonTypes.includes(selectedType)){
+        const nextParams = new URLSearchParams(searchParams);
+        nextParams.delete("type");
+        nextParams.delete("page");
+        setSearchParams(nextParams,{replace:true});
+        return;
+      }
       if (selectedType !== "" && loadedType !== selectedType) {
         const typeResponse = await fetch(
           `https://pokeapi.co/api/v2/type/${selectedType}`,
         );
         if (!typeResponse.ok) {
-          throw new Error("Չհաջողվեց բեռնել ընտրված տեսակի պոկեմոնները");
+          throw new Error("Unable to load Pokémon for the selected type.");
         }
         const typeData: PokemonTypeResponse = await typeResponse.json();
         if (requestId !== latestRequestedId.current) {
@@ -92,11 +119,17 @@ function PokemonListPage() {
         return;
       }
 
+      const totalPages = Math.max(1, Math.ceil(matchingItems.length / PAGE_SIZE));
+
+      if (currentPage > totalPages) {
+        goToPage(totalPages, true);
+        return;
+      }
       const detailedPokemons = await Promise.all(
         pageItems.map(async (item) => {
           const detailResponse = await fetch(item.url);
           if (!detailResponse.ok) {
-            throw new Error("Չհաջողվեց բեռնել պոկեմոնի մանրամասները");
+            throw new Error("Unable to load Pokémon details.");
           }
           const details: Pokemon = await detailResponse.json();
           return details;
@@ -113,7 +146,7 @@ function PokemonListPage() {
       }
 
       console.error(error);
-      setErrorMessage("Չհաջողվեց բեռնել պոկեմոնները։ Փորձիր նորից։");
+      setErrorMessage("Unable to load Pokémon. Please try again.");
     } finally {
       if (requestId === latestRequestedId.current) {
         setIsLoading(false);
@@ -128,72 +161,139 @@ function PokemonListPage() {
   }, [
     offset,
     search,
+    sortOrder,
     allPokemonItems,
     selectedType,
     typePokemonItems,
     loadedType,
+    pokemonTypes
   ]);
   const sourceItems = selectedType === "" ? allPokemonItems : typePokemonItems;
   const matchingItems = sourceItems.filter((pokemon) =>
     pokemon.name.toLowerCase().includes(search.trim().toLowerCase()),
   );
-  const pageItems = matchingItems.slice(offset, offset + 20);
+  const sortedItems = [...matchingItems].sort((a, b) => {
+    if (sortOrder === "A_Z_SORT") {
+      return a.name.localeCompare(b.name, "en");
+    }
+    if (sortOrder === "Z_A_SORT") {
+      return b.name.localeCompare(a.name, "en");
+    }
+    if (sortOrder === "HIGHEST_TO_LOWEST_SORT") {
+      return getPokemonId(b.url) - getPokemonId(a.url);
+    }
+    return getPokemonId(a.url) - getPokemonId(b.url);
+  });
+  const pageItems = sortedItems.slice(offset, offset + PAGE_SIZE);
   return (
-    <main>
-      <h1>Pokédex</h1>
+    <main className="catalog-page">
+      <header className="catalog-header">
+        <div>
+          <p className="eyebrow">Discover. Collect knowledge. Explore.</p>
+          <h1>
+            Pokédex<span className="brand-dot">.</span>
+          </h1>
+          <p className="catalog-description">
+            Every Pokémon has a story. Find your favorites and explore what
+            makes each one unique.
+          </p>
+        </div>
+        {allPokemonItems.length > 0 && (
+          <div className="catalog-count">
+            <span className="count-label">In the field guide</span>
+            <strong>{allPokemonItems.length.toLocaleString("en-US")}</strong>
+            <span>Pokémon to discover</span>
+          </div>
+        )}
+      </header>
       <div className="filters">
         <label>
-          Որոնել անունով
+          Search by name
           <input
             type="search"
-            placeholder="Օրինակ՝ bulbasaur"
+            placeholder="Find a Pokémon…"
             value={search}
             onChange={(event) => {
-              setSearch(event.target.value);
-              setOffset(0);
+              updateFilter("search", event.target.value);
             }}
           />
         </label>
-        <label>
-          Տեսակ
-          <select
-            value={selectedType}
-            onChange={(event) => {
-              setSelectedType(event.target.value);
-              setOffset(0);
-            }}
-          >
-            <option value="">Բոլոր տեսակները</option>
-            {pokemonTypes.map((typeName) => (
-              <option key={typeName} value={typeName}>
-                {typeName}
-              </option>
-            ))}
-          </select>
-        </label>
+        <Dropdown
+          label="Pokémon type"
+          value={selectedType}
+          options={[
+            { value: "", label: "All types" },
+            ...pokemonTypes.map((typeName) => ({
+              value: typeName,
+              label: typeName,
+            })),
+          ]}
+          onChange={(type) => {
+            updateFilter("type", type);
+          }}
+        />
+        <Dropdown
+          label="Sort by"
+          value={sortOrder}
+          options={[
+            {
+              value: "LOWEST_TO_HIGHEST_SORT",
+              label: "ID: low to high",
+            },
+            {
+              value: "HIGHEST_TO_LOWEST_SORT",
+              label: "ID: high to low",
+            },
+            {
+              value: "A_Z_SORT",
+              label: "Name: A–Z",
+            },
+            {
+              value: "Z_A_SORT",
+              label: "Name: Z–A",
+            },
+          ]}
+          onChange={(order) => {
+            if (
+              order === "LOWEST_TO_HIGHEST_SORT" ||
+              order === "HIGHEST_TO_LOWEST_SORT" ||
+              order === "A_Z_SORT" ||
+              order === "Z_A_SORT"
+            ) {
+              updateFilter("sort", order);
+            }
+          }}
+        />
       </div>
-      {isLoading && <p>Բեռնվում է…</p>}
+
+      <div className="collection-heading">
+        <h2>Explore the collection</h2>
+        <span>
+          {isLoading
+            ? "Updating…"
+            : `${matchingItems.length.toLocaleString("en-US")} Pokémon`}
+        </span>
+      </div>
+      {isLoading && (
+        <p className="status-message" role="status">
+          Loading Pokémon…
+        </p>
+      )}
       {errorMessage && (
-        <div role="alert">
+        <div className="status-box" role="alert">
           <p>{errorMessage}</p>
-          <button onClick={loadPokemons}>Փորձել նորից</button>
+          <button onClick={loadPokemons}>Try again</button>
         </div>
       )}
       {!isLoading && !errorMessage && matchingItems.length === 0 && (
-        <p>Պոկեմոն չի գտնվել։ Փորձիր այլ անուն։</p>
+        <p className="status-box">
+          No Pokémon found. Try another name or type.
+        </p>
       )}
-      <ul className="pokemon-list">
+      <ul className="pokemon-list" aria-label="Pokémon collection">
         {pokemons.map((pokemon) => (
           <li key={pokemon.id}>
-            <Link to={`/pokemon/${pokemon.id}`} className="pokemon-card">
-              {pokemon.sprites.front_default && (
-                <img src={pokemon.sprites.front_default} alt={pokemon.name} />
-              )}
-              <p>
-                #{pokemon.id} {pokemon.name}
-              </p>
-              <p>{pokemon.types.map((item) => item.type.name).join(", ")}</p>
-            </Link>
+            <PokemonCard pokemon={pokemon} />
           </li>
         ))}
       </ul>
@@ -201,16 +301,16 @@ function PokemonListPage() {
         <button
           type="button"
           disabled={isLoading || offset === 0}
-          onClick={() => setOffset((prevOffset) => prevOffset - 20)}
+          onClick={() => goToPage(currentPage - 1)}
         >
-          Նախորդը
+          Previous
         </button>
         <button
           type="button"
-          disabled={isLoading || offset + 20 >= matchingItems.length}
-          onClick={() => setOffset((prevOffset) => prevOffset + 20)}
+          disabled={isLoading || offset + PAGE_SIZE >= matchingItems.length}
+          onClick={() => goToPage(currentPage + 1)}
         >
-          Հաջորդը
+          Next
         </button>
       </div>
     </main>
